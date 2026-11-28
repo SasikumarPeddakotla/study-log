@@ -1,0 +1,265 @@
+<div class="settings-page">
+  <header class="page-heading">
+    <h1>Settings</h1>
+    <p>Manage your categories and tasks.</p>
+  </header>
+
+  @if (loading) {
+    <p class="loading" role="status">Loading settings...</p>
+  } @else {
+    @if (error) {
+      <div class="message error" role="alert">{{ error }}</div>
+    }
+
+    @if (success) {
+      <div class="message success" role="status">{{ success }}</div>
+    }
+
+    <!-- CATEGORY MANAGEMENT -->
+
+    <section class="settings-section" aria-labelledby="categories-heading">
+      <h2 id="categories-heading">Categories</h2>
+      <p class="section-description">
+        Organise tasks into study and non-study categories.
+      </p>
+
+      <form (ngSubmit)="saveCategory()" class="form-card">
+        <h3>
+          {{ editingCategoryId !== null ? "Edit Category" : "Add Category" }}
+        </h3>
+
+        <label>
+          Category name
+          <input
+            type="text"
+            [(ngModel)]="categoryName"
+            name="categoryName"
+            placeholder="e.g. Geography"
+            required
+          />
+        </label>
+
+        <label>
+          Category type
+          <select [(ngModel)]="categoryType" name="categoryType">
+            <option value="study">Study</option>
+            <option value="non-study">Non-study</option>
+          </select>
+        </label>
+
+        <div class="form-actions">
+          <button type="submit" class="primary-button" [disabled]="saving">
+            {{
+              editingCategoryId !== null ? "Update Category" : "Add Category"
+            }}
+          </button>
+
+          @if (editingCategoryId !== null) {
+            <button
+              type="button"
+              class="secondary-button"
+              (click)="resetCategoryForm()"
+            >
+              Cancel
+            </button>
+          }
+        </div>
+      </form>
+
+      <div class="item-list">
+        @for (category of categories; track category.id) {
+          <div class="item-card" [class.archived]="category.archived">
+            <div class="item-info">
+              <strong>{{ category.name }}</strong>
+              <span class="type-label">{{ category.type }}</span>
+              @if (category.archived) {
+                <span class="archived-label">Archived</span>
+              }
+            </div>
+
+            <div class="item-actions">
+              <button
+                type="button"
+                class="text-button"
+                (click)="editCategory(category)"
+                [attr.aria-label]="'Edit category ' + category.name"
+              >
+                Edit
+              </button>
+
+              <button
+                type="button"
+                class="text-button"
+                (click)="toggleCategoryArchive(category)"
+                [attr.aria-label]="
+                  (category.archived ? 'Restore category ' : 'Archive category ') +
+                  category.name
+                "
+              >
+                {{ category.archived ? "Restore" : "Archive" }}
+              </button>
+            </div>
+          </div>
+        }
+      </div>
+    </section>
+
+    <!-- TASK MANAGEMENT -->
+
+    <section class="settings-section" aria-labelledby="tasks-heading">
+      <h2 id="tasks-heading">Tasks</h2>
+      <p class="section-description">
+        Manage the individual topics, activities and tasks you record.
+      </p>
+
+      <form (ngSubmit)="saveTask()" class="form-card">
+        <h3>
+          {{ editingTaskId !== null ? "Edit Task" : "Add Task" }}
+        </h3>
+
+        <label>
+          Task name
+          <input
+            type="text"
+            [(ngModel)]="taskName"
+            name="taskName"
+            placeholder="e.g. Fundamental Rights"
+            required
+          />
+        </label>
+
+        <label>
+          Category
+          <select [(ngModel)]="taskCategoryId" name="taskCategoryId" required>
+            <option [ngValue]="null">Select a category</option>
+
+            @for (category of getActiveCategories(); track category.id) {
+              <option [ngValue]="category.id">
+                {{ category.name }}
+              </option>
+            }
+          </select>
+        </label>
+
+        <label>
+          Task type
+          <select [(ngModel)]="taskType" name="taskType">
+            <option value="study">Study</option>
+            <option value="non-study">Non-study</option>
+          </select>
+        </label>
+
+        <div class="form-actions">
+          <button type="submit" class="primary-button" [disabled]="saving">
+            {{ editingTaskId !== null ? "Update Task" : "Add Task" }}
+          </button>
+
+          @if (editingTaskId !== null) {
+            <button
+              type="button"
+              class="secondary-button"
+              (click)="resetTaskForm()"
+            >
+              Cancel
+            </button>
+          }
+        </div>
+      </form>
+
+      <div class="item-list">
+        @for (task of tasks; track task.id) {
+          <div class="item-card" [class.archived]="task.archived">
+            <div class="item-info">
+              <strong>{{ task.name }}</strong>
+              <span class="type-label">
+                {{ getCategoryName(task.categoryId) }} · {{ task.type }}
+              </span>
+
+              @if (task.archived) {
+                <span class="archived-label">Archived</span>
+              }
+            </div>
+
+            <div class="item-actions">
+              <button
+                type="button"
+                class="text-button"
+                (click)="editTask(task)"
+                [attr.aria-label]="'Edit task ' + task.name"
+              >
+                Edit
+              </button>
+
+              <button
+                type="button"
+                class="text-button"
+                (click)="toggleTaskArchive(task)"
+                [attr.aria-label]="
+                  (task.archived ? 'Restore task ' : 'Archive task ') + task.name
+                "
+              >
+                {{ task.archived ? "Restore" : "Archive" }}
+              </button>
+            </div>
+          </div>
+        }
+      </div>
+    </section>
+
+    <!-- BACKUP & RESTORE -->
+
+    <section
+      class="settings-section backup-section"
+      aria-labelledby="backup-heading"
+    >
+      <h2 id="backup-heading">Backup & Restore</h2>
+
+      <p class="section-description">
+        Export your StudyLog data or restore it from a previously saved backup.
+      </p>
+
+      @if (backupError) {
+        <div class="message error" role="alert">{{ backupError }}</div>
+      }
+
+      @if (backupMessage) {
+        <div class="message success" role="status">{{ backupMessage }}</div>
+      }
+
+      <div class="backup-card">
+        <div>
+          <strong>Export Backup</strong>
+          <p>Download all categories, tasks and sessions as a JSON file.</p>
+        </div>
+
+        <button
+          type="button"
+          class="primary-button"
+          [disabled]="backupLoading"
+          (click)="exportBackup()"
+        >
+          {{ backupLoading ? "Processing..." : "Download Backup" }}
+        </button>
+      </div>
+
+      <div class="backup-card restore-card">
+        <div>
+          <strong>Restore Backup</strong>
+          <p>
+            Restore data from a StudyLog backup. Existing data will be replaced.
+          </p>
+        </div>
+
+        <input
+          id="backup-file"
+          class="backup-file-input"
+          type="file"
+          accept=".json,application/json"
+          aria-label="Choose a StudyLog backup file to restore"
+          [disabled]="backupLoading"
+          (change)="importBackup($event)"
+        />
+      </div>
+    </section>
+  }
+</div>

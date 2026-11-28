@@ -1,0 +1,135 @@
+<div class="log-page">
+  <header class="page-heading">
+    <h1>Log</h1>
+    <p>Record what you're doing.</p>
+  </header>
+
+  @if (loading) {
+    <div class="loading-state" role="status">Loading...</div>
+  } @else {
+    @if (activeSession) {
+      <section class="active-card" aria-labelledby="active-task-name">
+        <p class="status-indicator">
+          <span class="status-dot" aria-hidden="true"></span>
+          Session in progress
+        </p>
+
+        <h2 class="active-task" id="active-task-name">
+          {{ activeTask?.name || "Unknown task" }}
+        </h2>
+
+        <p class="start-time">
+          Started at {{ activeSession.startTime | date: "shortTime" }}
+        </p>
+
+        <button
+          type="button"
+          class="end-button"
+          (click)="endSession()"
+          [disabled]="saving"
+        >
+          {{ saving ? "Saving..." : "Log End" }}
+        </button>
+      </section>
+    } @else {
+      <section class="log-card">
+        <label id="task-select-label" for="task-select">
+          What are you working on?
+        </label>
+
+        <select
+          id="task-select"
+          aria-labelledby="task-select-label"
+          [(ngModel)]="selectedTaskId"
+        >
+          <option [ngValue]="null">Select a task</option>
+
+          @for (task of tasks; track task.id) {
+            <option [ngValue]="task.id">
+              {{ task.name }}
+            </option>
+          }
+        </select>
+
+        <button
+          type="button"
+          class="start-button"
+          (click)="startSession()"
+          [disabled]="saving || selectedTaskId === null"
+        >
+          {{ saving ? "Saving..." : "Log Start" }}
+        </button>
+
+        <button
+          type="button"
+          class="create-task-button"
+          (click)="showCreateTask = !showCreateTask"
+          [attr.aria-expanded]="showCreateTask"
+          [attr.aria-controls]="showCreateTask ? 'create-task-form' : null"
+        >
+          + Create a new task
+        </button>
+      </section>
+
+      @if (showCreateTask) {
+        <form
+          class="create-task-card"
+          id="create-task-form"
+          (ngSubmit)="createTask()"
+        >
+          <h2>New task</h2>
+
+          <label for="task-name">Task name</label>
+
+          <input
+            id="task-name"
+            type="text"
+            [(ngModel)]="newTaskName"
+            name="newTaskName"
+            placeholder="e.g. Fundamental Rights - Articles 14-18"
+          />
+
+          <label for="category-select">Category</label>
+
+          <select
+            id="category-select"
+            [(ngModel)]="newTaskCategoryId"
+            name="newTaskCategoryId"
+          >
+            <option [ngValue]="null">Select a category</option>
+
+            @for (category of categories; track category.id) {
+              <option [ngValue]="category.id">
+                {{ category.name }}
+              </option>
+            }
+          </select>
+
+          <div class="form-actions">
+            <button
+              type="submit"
+              class="save-task-button"
+              [disabled]="saving"
+            >
+              {{ saving ? "Saving..." : "Save task" }}
+            </button>
+
+            <button
+              type="button"
+              class="cancel-button"
+              (click)="cancelCreateTask()"
+            >
+              Cancel
+            </button>
+          </div>
+        </form>
+      }
+    }
+
+    @if (error) {
+      <div class="error-message" role="alert">
+        {{ error }}
+      </div>
+    }
+  }
+</div>

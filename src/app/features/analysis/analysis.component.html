@@ -1,0 +1,248 @@
+<div class="analysis-page">
+  <header class="page-heading">
+    <h1>Analysis</h1>
+    <p>Understand how your time is distributed.</p>
+  </header>
+
+  <section class="range-selector">
+    <div class="range-tabs" role="group" aria-label="Analysis range">
+      <button
+        type="button"
+        [class.active]="rangeType === 'daily'"
+        [attr.aria-pressed]="rangeType === 'daily'"
+        (click)="changeRangeType('daily')"
+      >
+        Day
+      </button>
+
+      <button
+        type="button"
+        [class.active]="rangeType === 'weekly'"
+        [attr.aria-pressed]="rangeType === 'weekly'"
+        (click)="changeRangeType('weekly')"
+      >
+        Week
+      </button>
+
+      <button
+        type="button"
+        [class.active]="rangeType === 'monthly'"
+        [attr.aria-pressed]="rangeType === 'monthly'"
+        (click)="changeRangeType('monthly')"
+      >
+        Month
+      </button>
+
+      <button
+        type="button"
+        [class.active]="rangeType === 'custom'"
+        [attr.aria-pressed]="rangeType === 'custom'"
+        (click)="changeRangeType('custom')"
+      >
+        Custom
+      </button>
+    </div>
+
+    @if (rangeType !== "custom") {
+      <div class="date-selector">
+        <label for="analysis-date">Select date</label>
+
+        <input
+          id="analysis-date"
+          type="date"
+          [(ngModel)]="selectedDate"
+          (change)="changeSelectedDate(selectedDate)"
+        />
+      </div>
+    } @else {
+      <div class="custom-date-range">
+        <div>
+          <label for="custom-start">From</label>
+
+          <input
+            id="custom-start"
+            type="date"
+            [(ngModel)]="customStartDate"
+            (change)="changeCustomRange()"
+          />
+        </div>
+
+        <div>
+          <label for="custom-end">To</label>
+
+          <input
+            id="custom-end"
+            type="date"
+            [(ngModel)]="customEndDate"
+            (change)="changeCustomRange()"
+          />
+        </div>
+      </div>
+    }
+
+    <div class="range-label" aria-live="polite">
+      {{ getRangeLabel() }}
+    </div>
+  </section>
+
+  @if (loading) {
+    <div class="loading-state" role="status">Loading analysis...</div>
+  } @else {
+    <section class="total-card">
+      <span class="total-label"> Total recorded time </span>
+
+      <h2>
+        {{ formatDuration(totalDuration) }}
+      </h2>
+
+      <span class="total-description">
+        Time from completed sessions in this period
+      </span>
+    </section>
+
+    <section class="activity-section">
+      <h2>Study vs Non-study</h2>
+
+      <div class="activity-cards">
+        <div class="activity-card study-card">
+          <span class="activity-label"> Study </span>
+
+          <strong>
+            {{ formatDuration(studyDuration) }}
+          </strong>
+        </div>
+
+        <div class="activity-card non-study-card">
+          <span class="activity-label"> Non-study </span>
+
+          <strong>
+            {{ formatDuration(nonStudyDuration) }}
+          </strong>
+        </div>
+      </div>
+
+      <div class="distribution-bar" aria-hidden="true">
+        @if (totalDuration > 0) {
+          <div
+            class="study-fill"
+            [style.width.%]="(studyDuration / totalDuration) * 100"
+          ></div>
+
+          <div
+            class="non-study-fill"
+            [style.width.%]="(nonStudyDuration / totalDuration) * 100"
+          ></div>
+        }
+      </div>
+    </section>
+
+    <section class="breakdown-section">
+      <h2>Category breakdown</h2>
+
+      @if (categoryBreakdown.length === 0) {
+        <div class="empty-state">No recorded activity in this period.</div>
+      } @else {
+        <div class="breakdown-list">
+          @for (item of categoryBreakdown; track item.name) {
+            <div class="breakdown-item">
+              <div class="breakdown-header">
+                <span class="breakdown-name">
+                  {{ item.name }}
+                </span>
+
+                <span class="breakdown-duration">
+                  {{ formatDuration(item.duration) }}
+                </span>
+              </div>
+
+              <div class="breakdown-track" aria-hidden="true">
+                <div
+                  class="breakdown-fill"
+                  [style.width.%]="item.percentage"
+                ></div>
+              </div>
+
+              <span class="breakdown-percentage">
+                {{ item.percentage | number: "1.0-0" }}%
+              </span>
+            </div>
+          }
+        </div>
+      }
+    </section>
+
+    <section class="breakdown-section">
+      <h2>Task breakdown</h2>
+
+      @if (taskBreakdown.length === 0) {
+        <div class="empty-state">No recorded activity in this period.</div>
+      } @else {
+        <div class="breakdown-list">
+          @for (item of taskBreakdown; track item.name) {
+            <div class="breakdown-item">
+              <div class="breakdown-header">
+                <span class="breakdown-name">
+                  {{ item.name }}
+                </span>
+
+                <span class="breakdown-duration">
+                  {{ formatDuration(item.duration) }}
+                </span>
+              </div>
+
+              <div class="breakdown-track" aria-hidden="true">
+                <div
+                  class="breakdown-fill"
+                  [style.width.%]="item.percentage"
+                ></div>
+              </div>
+
+              <span class="breakdown-percentage">
+                {{ item.percentage | number: "1.0-0" }}%
+              </span>
+            </div>
+          }
+        </div>
+      }
+    </section>
+
+    <section class="trend-section">
+      <h2>Daily trend</h2>
+
+      @if (dailyTrend.length === 0) {
+        <div class="empty-state">No recorded activity in this period.</div>
+      } @else {
+        <div class="trend-list">
+          @for (item of dailyTrend; track item.date) {
+            <div class="trend-item">
+              <div class="trend-header">
+                <span class="trend-date">
+                  {{ item.date }}
+                </span>
+
+                <span class="trend-duration">
+                  {{ formatDuration(item.duration) }}
+                </span>
+              </div>
+
+              <div class="trend-track" aria-hidden="true">
+                <div
+                  class="trend-fill"
+                  [style.width.%]="
+                    (item.duration / getMaxDailyDuration()) * 100
+                  "
+                ></div>
+              </div>
+            </div>
+          }
+        </div>
+      }
+    </section>
+  }
+
+  @if (error) {
+    <div class="error-message" role="alert">
+      {{ error }}
+    </div>
+  }
+</div>

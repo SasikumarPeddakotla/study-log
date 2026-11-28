@@ -1,0 +1,284 @@
+.analysis-page {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.page-heading h1 {
+  margin: 0;
+  color: #253247;
+  font-size: clamp(1.75rem, 5vw, 2rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+
+.page-heading p {
+  margin: 8px 0 0;
+  color: #6b7280;
+  font-size: 15px;
+}
+
+.range-selector,
+.total-card,
+.activity-section,
+.breakdown-section,
+.trend-section {
+  background: #ffffff;
+  border: 1px solid #e2e5ea;
+  border-radius: 16px;
+  padding: 20px;
+}
+
+.range-selector {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.range-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  padding: 5px;
+  background: #f1f2f4;
+  border-radius: 12px;
+}
+
+.range-tabs button {
+  min-height: 44px;
+  padding: 10px 6px;
+  border: none;
+  border-radius: 9px;
+  background: transparent;
+  color: #6b7280;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.range-tabs button.active {
+  background: #ffffff;
+  color: #526b8a;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.date-selector,
+.custom-date-range > div {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.date-selector label,
+.custom-date-range label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #6b7280;
+}
+
+.date-selector input,
+.custom-date-range input {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px;
+  border: 1px solid #d8dde5;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #253247;
+  font-size: 16px;
+}
+
+.custom-date-range {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.range-label {
+  font-size: 13px;
+  color: #6b7280;
+  font-weight: 600;
+}
+
+.total-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.total-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #6b7280;
+}
+
+.total-card h2 {
+  margin: 0;
+  font-size: clamp(1.875rem, 8vw, 2.25rem);
+  font-weight: 750;
+  letter-spacing: -0.04em;
+  color: #253247;
+}
+
+.total-description {
+  font-size: 13px;
+  color: #6b7280;
+}
+
+.activity-section h2,
+.breakdown-section h2,
+.trend-section h2 {
+  margin: 0 0 20px;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.activity-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.activity-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px;
+  border-radius: 14px;
+}
+
+.study-card {
+  background: #edf1f6;
+}
+
+.non-study-card {
+  background: #f1f2f4;
+}
+
+.activity-label {
+  font-size: 13px;
+  color: #6b7280;
+  font-weight: 600;
+}
+
+.activity-card strong {
+  font-size: 18px;
+  color: #253247;
+}
+
+.distribution-bar {
+  display: flex;
+  height: 10px;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 10px;
+  margin-top: 18px;
+  background: #f1f2f4;
+}
+
+.study-fill {
+  background: #526b8a;
+  height: 100%;
+}
+
+.non-study-fill {
+  background: #aab5c2;
+  height: 100%;
+}
+
+.breakdown-list,
+.trend-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.breakdown-item,
+.trend-item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.breakdown-header,
+.trend-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.breakdown-name,
+.trend-date {
+  font-size: 14px;
+  font-weight: 600;
+  color: #253247;
+  overflow-wrap: anywhere;
+}
+
+.breakdown-duration,
+.trend-duration {
+  font-size: 13px;
+  color: #6b7280;
+  white-space: nowrap;
+}
+
+.breakdown-track,
+.trend-track {
+  height: 8px;
+  width: 100%;
+  background: #f1f2f4;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.breakdown-fill,
+.trend-fill {
+  height: 100%;
+  background: #526b8a;
+  border-radius: 8px;
+}
+
+.breakdown-percentage {
+  font-size: 12px;
+  color: #6b7280;
+}
+
+.empty-state {
+  padding: 20px;
+  border: 1px solid #e2e5ea;
+  border-radius: 12px;
+  background: #fff;
+  color: #6b7280;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.loading-state {
+  padding: 20px;
+  text-align: center;
+  color: #6b7280;
+}
+
+.error-message {
+  padding: 14px;
+  background: #fff0f0;
+  border: 1px solid #f0d0d0;
+  border-radius: 12px;
+  color: #a33a3a;
+  font-size: 14px;
+}
+
+@media (max-width: 480px) {
+  .activity-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .custom-date-range {
+    grid-template-columns: 1fr;
+  }
+
+  .range-tabs button {
+    font-size: 12px;
+  }
+}

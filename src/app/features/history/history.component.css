@@ -1,0 +1,283 @@
+.history-page {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.page-heading h1 {
+  margin: 0;
+  color: #253247;
+  font-size: clamp(1.75rem, 5vw, 2rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+
+.page-heading p {
+  margin: 0.5rem 0 0;
+  color: #6b7280;
+  font-size: 0.9375rem;
+}
+
+.date-navigation,
+.daily-summary,
+.session-form-card,
+.empty-state {
+  background: #fff;
+  border: 1px solid #e2e5ea;
+  border-radius: 1rem;
+}
+
+.date-navigation {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.5rem;
+}
+
+.date-arrow {
+  width: 3rem;
+  height: 3rem;
+  min-width: 3rem;
+  padding: 0;
+  background: #edf1f6;
+  border: 0;
+  border-radius: 0.75rem;
+  color: #526b8a;
+  font-size: 1.625rem;
+  line-height: 1;
+}
+
+.date-center {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.date-label {
+  max-width: 100%;
+  color: #253247;
+  font-size: 0.9375rem;
+  font-weight: 650;
+  line-height: 1.35;
+  text-align: center;
+}
+
+.date-center input,
+.session-form-card input,
+.session-form-card select {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.75rem;
+  background: #fff;
+  border: 1px solid #e2e5ea;
+  border-radius: 0.75rem;
+  color: #253247;
+  font-size: 1rem;
+  outline: none;
+}
+
+.date-center input {
+  width: min(100%, 10.5rem);
+  min-height: 2.5rem;
+  padding: 0.25rem 0.5rem;
+  background: transparent;
+  border-color: transparent;
+  color: #6b7280;
+  text-align: center;
+}
+
+.date-center input:focus,
+.session-form-card input:focus,
+.session-form-card select:focus {
+  border-color: #526b8a;
+  box-shadow: var(--sl-focus-ring);
+}
+
+.daily-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1.25rem;
+}
+
+.summary-label,
+.summary-description,
+.session-time {
+  color: #6b7280;
+  font-size: 0.875rem;
+}
+
+.summary-label { font-weight: 600; }
+
+.summary-total {
+  color: #253247;
+  font-size: clamp(1.875rem, 8vw, 2.25rem);
+  font-weight: 750;
+  letter-spacing: -0.04em;
+  line-height: 1.15;
+}
+
+.add-session-button,
+.save-button,
+.cancel-button,
+.session-actions button {
+  min-height: 3rem;
+  border: 0;
+  border-radius: 0.75rem;
+  font-weight: 650;
+}
+
+.add-session-button,
+.save-button {
+  background: #526b8a;
+  color: #fff;
+}
+
+.add-session-button {
+  width: 100%;
+  padding: 0.75rem 1rem;
+}
+
+.timeline-section h2 {
+  margin: 0 0 1.25rem;
+  color: #253247;
+  font-size: 1.125rem;
+}
+
+.timeline-entry {
+  display: flex;
+  min-height: 7rem;
+  gap: 1rem;
+}
+
+.timeline-marker {
+  display: flex;
+  width: 1.25rem;
+  flex: 0 0 auto;
+  flex-direction: column;
+  align-items: center;
+}
+
+.timeline-marker span {
+  width: 0.75rem;
+  height: 0.75rem;
+  margin-top: 0.3125rem;
+  border-radius: 50%;
+  background: #526b8a;
+}
+
+.timeline-entry:not(:last-child) .timeline-marker::after {
+  width: 2px;
+  flex: 1;
+  margin-top: 0.5rem;
+  background: #e2e5ea;
+  content: "";
+}
+
+.timeline-content { min-width: 0; flex: 1; }
+
+.session-task {
+  margin: 0.5rem 0;
+  color: #253247;
+  font-size: 1rem;
+  font-weight: 650;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.session-duration {
+  display: inline-flex;
+  padding: 0.25rem 0.5rem;
+  background: #edf1f6;
+  border-radius: 0.75rem;
+  color: #526b8a;
+  font-size: 0.8125rem;
+  font-weight: 650;
+}
+
+.session-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.session-actions button {
+  padding: 0.5rem 0.75rem;
+  font-size: 0.875rem;
+}
+
+.edit-button { background: #edf1f6; color: #526b8a; }
+.delete-button { background: #fff0f0; color: #a33a3a; }
+
+.empty-state {
+  padding: 2rem 1.25rem;
+  text-align: center;
+}
+
+.empty-icon { display: none; }
+
+.empty-state h3 {
+  margin: 0 0 0.5rem;
+  color: #253247;
+  font-size: 1.0625rem;
+}
+
+.empty-state p {
+  margin: 0;
+  color: #6b7280;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+
+.session-form-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.25rem;
+}
+
+.session-form-card label {
+  margin-bottom: -0.5rem;
+  color: #253247;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.form-actions {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 0.25rem;
+}
+
+.form-actions button {
+  flex: 1;
+  padding: 0.75rem;
+}
+
+.cancel-button {
+  background: #f5f6f8;
+  border: 1px solid #e2e5ea;
+  color: #253247;
+}
+
+.loading-state {
+  padding: 2rem 1rem;
+  color: #6b7280;
+  text-align: center;
+}
+
+.error-message {
+  padding: 0.75rem 1rem;
+  background: #fff0f0;
+  border: 1px solid #f0d0d0;
+  border-radius: 0.75rem;
+  color: #a33a3a;
+  font-size: 0.9375rem;
+}
+

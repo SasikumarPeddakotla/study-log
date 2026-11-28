@@ -1,0 +1,185 @@
+<div class="history-page">
+  <header class="page-heading">
+    <h1>History</h1>
+    <p>Review how you spent your time.</p>
+  </header>
+
+  <section class="date-navigation" aria-label="Choose history date">
+    <button
+      type="button"
+      class="date-arrow"
+      (click)="previousDay()"
+      aria-label="Previous day"
+    >
+      ‹
+    </button>
+
+    <div class="date-center">
+      <label class="date-label" for="history-date">
+        {{ getSelectedDateLabel() }}
+      </label>
+
+      <input
+        id="history-date"
+        type="date"
+        [value]="selectedDate"
+        (change)="changeDate($any($event.target).value)"
+      />
+    </div>
+
+    <button
+      type="button"
+      class="date-arrow"
+      (click)="nextDay()"
+      aria-label="Next day"
+    >
+      ›
+    </button>
+  </section>
+
+  @if (loading) {
+    <div class="loading-state" role="status">Loading history...</div>
+  } @else {
+    <section class="daily-summary">
+      <span class="summary-label"> Recorded time </span>
+
+      <div class="summary-total">
+        {{ formatDuration(getTotalDuration()) }}
+      </div>
+
+      <span class="summary-description">
+        Total duration of recorded sessions
+      </span>
+    </section>
+
+    <button type="button" class="add-session-button" (click)="openAddForm()">
+      + Add a missed session
+    </button>
+
+    @if (showForm) {
+      <form
+        class="session-form-card"
+        aria-labelledby="session-form-title"
+        (ngSubmit)="saveSession()"
+      >
+        <h2 id="session-form-title">
+          {{ editingSessionId !== null ? "Edit session" : "Add session" }}
+        </h2>
+
+        <label for="history-task">Task</label>
+
+        <select id="history-task" [(ngModel)]="formTaskId" name="formTaskId">
+          <option [ngValue]="null">Select a task</option>
+
+          @for (task of tasks; track task.id) {
+            <option [ngValue]="task.id">
+              {{ task.name }}
+              @if (task.archived) {
+                (Archived)
+              }
+            </option>
+          }
+        </select>
+
+        <label for="history-start">Start time</label>
+
+        <input
+          id="history-start"
+          type="datetime-local"
+          [(ngModel)]="formStartTime"
+          name="formStartTime"
+        />
+
+        <label for="history-end">End time</label>
+
+        <input
+          id="history-end"
+          type="datetime-local"
+          [(ngModel)]="formEndTime"
+          name="formEndTime"
+        />
+
+        <div class="form-actions">
+          <button
+            type="submit"
+            class="save-button"
+            [disabled]="saving"
+          >
+            {{ saving ? "Saving..." : "Save session" }}
+          </button>
+
+          <button
+            type="button"
+            class="cancel-button"
+            (click)="closeForm()"
+            [disabled]="saving"
+          >
+            Cancel
+          </button>
+        </div>
+      </form>
+    }
+
+    <section class="timeline-section" aria-labelledby="sessions-heading">
+      <h2 id="sessions-heading">Sessions</h2>
+
+      @if (sessions.length === 0) {
+        <div class="empty-state">
+          <div class="empty-icon">▤</div>
+          <h3>No sessions recorded</h3>
+          <p>No completed sessions were recorded for this day.</p>
+        </div>
+      } @else {
+        <div class="timeline">
+          @for (session of sessions; track session.id) {
+            <article class="timeline-entry">
+              <div class="timeline-marker" aria-hidden="true">
+                <span></span>
+              </div>
+
+              <div class="timeline-content">
+                <div class="session-time">
+                  {{ session.startTime | date: "shortTime" }}
+                  –
+                  {{ session.endTime | date: "shortTime" }}
+                </div>
+
+                <h3 class="session-task">
+                  {{ getTaskName(session.taskId) }}
+                </h3>
+
+                <div class="session-duration">
+                  {{ formatDuration(getDuration(session)) }}
+                </div>
+
+                <div class="session-actions">
+                  <button
+                    type="button"
+                    class="edit-button"
+                    (click)="openEditForm(session)"
+                  >
+                    Edit
+                  </button>
+
+                  <button
+                    type="button"
+                    class="delete-button"
+                    (click)="deleteSession(session)"
+                  >
+                    Delete
+                  </button>
+                </div>
+              </div>
+            </article>
+          }
+        </div>
+      }
+    </section>
+  }
+
+  @if (error) {
+    <div class="error-message" role="alert">
+      {{ error }}
+    </div>
+  }
+</div>
