@@ -29,6 +29,7 @@ export class NotificationService {
       badge: 'icons/icon-72x72.png',
       tag: this.notificationTag,
       silent: true,
+      requireInteraction: true,
       data: {
         onActionClick: {
           default: {
