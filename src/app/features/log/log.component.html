@@ -1,7 +1,7 @@
 <div class="log-page">
   <header class="page-heading">
     <h1>Log</h1>
-    <p>Record what you're doing.</p>
+    <p>Record what you're doing now.</p>
   </header>
 
   @if (loading) {
@@ -106,11 +106,7 @@
           </select>
 
           <div class="form-actions">
-            <button
-              type="submit"
-              class="save-task-button"
-              [disabled]="saving"
-            >
+            <button type="submit" class="save-task-button" [disabled]="saving">
               {{ saving ? "Saving..." : "Save task" }}
             </button>
 

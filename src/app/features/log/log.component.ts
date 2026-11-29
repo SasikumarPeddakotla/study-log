@@ -10,6 +10,8 @@ import { DatabaseService } from '../../core/services/database.service';
 import { SessionService } from '../../core/services/session.service';
 import { TaskService } from '../../core/services/task.service';
 
+import { NotificationService } from '../../services/notification.service';
+
 @Component({
   selector: 'app-log',
   standalone: true,
@@ -39,6 +41,7 @@ export class LogComponent implements OnInit {
     private taskService: TaskService,
     private sessionService: SessionService,
     private database: DatabaseService,
+    private notificationService: NotificationService,
   ) {}
 
   async ngOnInit(): Promise<void> {
@@ -61,6 +64,19 @@ export class LogComponent implements OnInit {
         this.activeTask = await this.taskService.getTaskById(
           this.activeSession.taskId,
         );
+
+        // Restore the notification if permission is already granted.
+        if (this.activeTask && Notification.permission === 'granted') {
+          await this.notificationService.showActiveSession(
+            this.activeTask.name,
+            this.activeSession.startTime,
+          );
+        }
+      } else {
+        this.activeTask = undefined;
+
+        // Remove any stale active-session notification.
+        await this.notificationService.dismissActiveSession();
       }
     } catch (error) {
       this.error = 'Unable to load your data.';
@@ -80,6 +96,10 @@ export class LogComponent implements OnInit {
       this.saving = true;
       this.error = '';
 
+      // Request notification permission while the user is starting a session.
+      await this.notificationService.requestPermission();
+
+      // Start the session normally.
       await this.sessionService.startSession(this.selectedTaskId);
 
       this.selectedTaskId = null;
@@ -98,6 +118,13 @@ export class LogComponent implements OnInit {
       this.error = '';
 
       await this.sessionService.endSession();
+
+      // Dismiss the active-session notification.
+      try {
+        await this.notificationService.dismissActiveSession();
+      } catch (notificationError) {
+        console.error('Unable to dismiss notification:', notificationError);
+      }
 
       this.activeSession = undefined;
       this.activeTask = undefined;
