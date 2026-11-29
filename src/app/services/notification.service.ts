@@ -23,12 +23,20 @@ export class NotificationService {
 
     existingNotifications.forEach((notification) => notification.close());
 
-    await registration.showNotification('Study session in progress', {
+    await registration.showNotification('Session in progress', {
       body: `${taskName}\nStarted at ${this.formatTime(startTime)}`,
       icon: 'icons/icon-192x192.png',
       badge: 'icons/icon-72x72.png',
       tag: this.notificationTag,
       silent: true,
+      data: {
+        onActionClick: {
+          '': {
+            operation: 'navigate',
+            url: '/log',
+          },
+        },
+      },
     });
   }
 
