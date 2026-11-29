@@ -31,8 +31,8 @@ export class NotificationService {
       silent: true,
       data: {
         onActionClick: {
-          '': {
-            operation: 'navigate',
+          default: {
+            operation: 'navigateLastFocusedOrOpen',
             url: '/log',
           },
         },
