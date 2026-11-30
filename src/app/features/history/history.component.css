@@ -112,7 +112,9 @@
   font-size: 0.875rem;
 }
 
-.summary-label { font-weight: 600; }
+.summary-label {
+  font-weight: 600;
+}
 
 .summary-total {
   color: #253247;
@@ -179,7 +181,10 @@
   content: "";
 }
 
-.timeline-content { min-width: 0; flex: 1; }
+.timeline-content {
+  min-width: 0;
+  flex: 1;
+}
 
 .session-task {
   margin: 0.5rem 0;
@@ -205,6 +210,7 @@
   flex-wrap: wrap;
   gap: 0.5rem;
   margin-top: 0.75rem;
+  margin-bottom: 2rem;
 }
 
 .session-actions button {
@@ -212,15 +218,23 @@
   font-size: 0.875rem;
 }
 
-.edit-button { background: #edf1f6; color: #526b8a; }
-.delete-button { background: #fff0f0; color: #a33a3a; }
+.edit-button {
+  background: #edf1f6;
+  color: #526b8a;
+}
+.delete-button {
+  background: #fff0f0;
+  color: #a33a3a;
+}
 
 .empty-state {
   padding: 2rem 1.25rem;
   text-align: center;
 }
 
-.empty-icon { display: none; }
+.empty-icon {
+  display: none;
+}
 
 .empty-state h3 {
   margin: 0 0 0.5rem;
@@ -280,4 +294,3 @@
   color: #a33a3a;
   font-size: 0.9375rem;
 }
-
